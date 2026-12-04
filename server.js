@@ -138,7 +138,9 @@ async function sendEbookEmail(lead) {
     });
     if (!r.ok) {
       const errBody = await r.text().catch(() => r.statusText);
-      throw new Error(`Resend HTTP ${r.status}: ${errBody.slice(0, 120)}`);
+      let msg = errBody;
+      try { msg = JSON.parse(errBody).message || errBody; } catch {}
+      throw new Error(`Resend ${r.status}: ${String(msg).slice(0, 120)}`);
     }
     return;
   }
@@ -152,6 +154,7 @@ async function sendEbookEmail(lead) {
     text,
   });
   if (!env("SMTP_HOST")) {
+    if (process.env.VERCEL) throw new Error("RESEND_API_KEY belum dikonfigurasi");
     const m = JSON.parse(info.message);
     const preview = `<p style="font:14px Arial;padding:8px 12px;background:#FFF6D6">Kepada: ${esc(m.to[0].address)} · Subjek: ${esc(m.subject)}</p>` + m.html;
     outboxFallback.push(preview);
@@ -228,7 +231,7 @@ app.post("/api/lead", async (req, res) => {
     ip: req.ip, email_terkirim: "ya",
   };
   try { await sendEbookEmail(lead); }
-  catch (e) { console.error("Gagal kirim email ke", email, "-", e.message); lead.email_terkirim = "GAGAL: " + e.message.slice(0, 120); }
+  catch (e) { console.error("Gagal kirim email ke", email, "-", e.message); lead.email_terkirim = "tidak: " + e.message.slice(0, 110); }
   try { await insertLead(lead); }
   catch (e) { console.error("Gagal simpan lead", e.message); }
 
