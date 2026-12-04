@@ -1,45 +1,10 @@
-Halo, {{nama}}!
+Halo {{nama}},
 
-Terima kasih sudah mengunduh ebook dari Metro Institute.
+Berikut tautan untuk membaca dan mengunduh {{judul_ebook}} yang baru saja kamu minta dari Metro Institute:
 
-Sesuai permintaanmu, berikut link untuk mengakses ebook:
-
-{{judul_ebook}}
 {{link_download_ebook}}
 
-Semoga ebook ini bisa memberikan gambaran dan wawasan baru tentang perkembangan industri teknologi, peluang karier IT, serta skill yang perlu dipersiapkan di era Artificial Intelligence (AI).
+Jika tautan di atas tidak bisa dibuka atau ada pertanyaan, silakan balas langsung email ini.
 
-PUNYA RENCANA MEMULAI KARIER DI DUNIA IT?
-
-Perkembangan AI membawa perubahan besar dalam industri teknologi. Kebutuhan perusahaan terhadap talenta IT juga terus berkembang.
-
-Karena itu, memahami peluang saja tidak cukup. Kamu juga perlu mengetahui bagaimana mempersiapkan skill, membangun portfolio, dan mulai mengembangkan karier sejak masih kuliah.
-
-Untuk membahas hal tersebut lebih dalam, Metro Institute menghadirkan webinar:
-
-CARA MEMULAI KARIER IT DI ERA AI
-Strategi Membangun Skill, Portfolio, dan Peluang Kerja Sebelum Lulus Kuliah.
-
-Dalam webinar ini, kamu akan mempelajari:
-
-1. Peluang dan perkembangan karier IT di era AI.
-2. Skill yang dibutuhkan perusahaan teknologi.
-3. Cara membangun portfolio yang kompetitif.
-4. Strategi mempersiapkan karier IT sejak masih kuliah.
-
-INFORMASI WEBINAR
-
-* Tanggal: 19 Desember 2026
-* Waktu: {{waktu_webinar}}
-* Platform: Online
-* Harga tiket: {{harga_tiket}}
-
-Tertarik untuk mengikuti webinar ini?
-Daftarkan dirimu melalui link berikut:
-{{link_pendaftaran_webinar}}
-
-Sampai bertemu di webinar!
-
-Salam,
-Metro Institute
-Build Skills. Create Opportunities.
+Terima kasih,
+Tim Metro Institute
