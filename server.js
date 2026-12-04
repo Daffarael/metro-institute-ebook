@@ -231,7 +231,7 @@ app.post("/api/lead", async (req, res) => {
     ip: req.ip, email_terkirim: "ya",
   };
   try { await sendEbookEmail(lead); }
-  catch (e) { console.error("Gagal kirim email ke", email, "-", e.message); lead.email_terkirim = "tidak: " + e.message.slice(0, 110); }
+  catch (e) { console.error("Gagal kirim email ke", email, "-", e.message); lead.email_terkirim = "tidak"; }
   try { await insertLead(lead); }
   catch (e) { console.error("Gagal simpan lead", e.message); }
 
