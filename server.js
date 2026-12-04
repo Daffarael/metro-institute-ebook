@@ -114,7 +114,7 @@ async function sendEbookEmail(lead) {
     harga_tiket: env("HARGA_TIKET", "Rp29.000"),
     link_pendaftaran_webinar: env("LINK_PENDAFTARAN_WEBINAR"),
   };
-  const from = env("EMAIL_FROM", "Metro Institute <no-reply@ebook.metroinstitute.site>");
+  const from = env("EMAIL_FROM", "Tim Metro Institute <halo@ebook.metroinstitute.site>");
   const replyTo = env("EMAIL_REPLY_TO") || undefined;
   const subject = `Ini e-book ${JUDUL[lead.varian]} untukmu, ${lead.nama}`;
   const html = render(TPL_HTML, vars, true);
