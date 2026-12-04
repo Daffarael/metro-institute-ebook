@@ -3,19 +3,94 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
 <title>E-book Metro Institute</title>
+<style>
+body,table,td,a{-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}
+table{border-collapse:collapse}
+@media only screen and (max-width:620px){
+  .container{width:100%!important}
+  .px{padding-left:18px!important;padding-right:18px!important}
+  .box{padding:22px 18px!important}
+  .h-ebook{font-size:18px!important}
+  .h-webinar{font-size:20px!important}
+  .txt{font-size:15px!important}
+  .btn a{font-size:15px!important;padding:15px 12px!important}
+}
+</style>
 </head>
-<body style="margin:0;padding:0;background-color:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1f2937;">
-  <div style="max-width:560px;margin:0 auto;padding:28px 20px;line-height:1.65;font-size:15px;">
-    <p style="margin:0 0 16px;">Halo <strong>{{nama}}</strong>,</p>
-    <p style="margin:0 0 16px;">Terima kasih sudah meminta e-book dari Metro Institute. Kamu bisa langsung membaca atau mengunduhnya melalui tautan di bawah ini:</p>
-    <div style="background-color:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px 18px;margin:0 0 20px;">
-      <div style="font-weight:600;color:#111827;margin-bottom:6px;">{{judul_ebook}}</div>
-      <a href="{{link_download_ebook}}" target="_blank" style="color:#0F3D2E;font-weight:600;text-decoration:underline;word-break:break-all;">Buka &amp; Unduh E-book</a>
-    </div>
-    <p style="margin:0 0 16px;color:#374151;">Semoga materinya membantu kamu menyusun langkah belajar dan portofolio IT yang lebih terarah.</p>
-    <p style="margin:0 0 20px;color:#4b5563;font-size:14px;">Catatan: Kalau kamu juga ingin ikut sesi diskusi lanjutan tentang persiapan karier IT di era AI pada 19 Desember 2026 ({{waktu_webinar}}), informasinya bisa dilihat di <a href="{{link_pendaftaran_webinar}}" target="_blank" style="color:#0F3D2E;text-decoration:underline;">halaman ini</a>.</p>
-    <p style="margin:0;">Salam,<br><strong>Tim Metro Institute</strong></p>
-  </div>
+<body style="margin:0;padding:0;background:#FFFFFF;font-family:Arial,Helvetica,sans-serif;color:#14231C;width:100%">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="background-color:#FFFFFF;width:100%">
+<tr><td align="center" style="padding:0">
+
+<table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px">
+
+<tr><td class="px" bgcolor="#0F3D2E" style="background-color:#0F3D2E;padding:18px 24px;color:#C6F04D;font-weight:bold;font-size:18px">Metro Institute</td></tr>
+
+<tr><td class="px txt" style="padding:24px 24px 4px;font-size:16px;line-height:1.6">
+<p style="margin:0 0 14px;font-size:20px;font-weight:bold">Halo, {{nama}}!</p>
+<p style="margin:0 0 14px">Terima kasih sudah mengunduh ebook dari Metro Institute.</p>
+<p style="margin:0 0 16px">Sesuai permintaanmu, berikut link untuk mengakses ebook:</p>
+</td></tr>
+
+<tr><td style="padding:0">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F1F5EE" style="background-color:#F1F5EE;width:100%">
+<tr><td class="box" align="center" bgcolor="#F1F5EE" style="background-color:#F1F5EE;padding:24px 24px">
+<p class="h-ebook" style="margin:0 0 14px;font-size:20px;font-weight:bold;color:#0F3D2E;line-height:1.25">{{judul_ebook}}</p>
+<table role="presentation" class="btn" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%"><tr>
+<td align="center" bgcolor="#C6F04D" style="background-color:#C6F04D;border-radius:12px">
+<a href="{{link_download_ebook}}" target="_blank" style="display:block;padding:16px 14px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;line-height:1.25;color:#0A2A20;text-decoration:none;border-radius:12px;background-color:#C6F04D">UNDUH E-BOOK SEKARANG</a>
+</td></tr></table>
+</td></tr></table>
+</td></tr>
+
+<tr><td class="px txt" style="padding:20px 24px 4px;font-size:16px;line-height:1.6">
+<p style="margin:0 0 20px">Semoga ebook ini bisa memberikan gambaran dan wawasan baru tentang perkembangan industri teknologi, peluang karier IT, serta skill yang perlu dipersiapkan di era Artificial Intelligence (AI).</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid #E3E9E5;font-size:1px;line-height:1px;height:1px">&nbsp;</td></tr></table>
+<p style="margin:20px 0 12px;font-size:18px;font-weight:bold;color:#0F3D2E;line-height:1.3">PUNYA RENCANA MEMULAI KARIER DI DUNIA IT?</p>
+<p style="margin:0 0 14px">Perkembangan AI membawa perubahan besar dalam industri teknologi. Kebutuhan perusahaan terhadap talenta IT juga terus berkembang.</p>
+<p style="margin:0 0 14px">Karena itu, memahami peluang saja tidak cukup. Kamu juga perlu mengetahui bagaimana mempersiapkan skill, membangun portfolio, dan mulai mengembangkan karier sejak masih kuliah.</p>
+<p style="margin:0 0 14px">Untuk membahas hal tersebut lebih dalam, Metro Institute menghadirkan webinar:</p>
+</td></tr>
+
+<tr><td style="padding:0">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#0F3D2E" style="background-color:#0F3D2E;width:100%">
+<tr><td class="box txt" bgcolor="#0F3D2E" style="background-color:#0F3D2E;padding:26px 24px;color:#F6F8F1;font-size:15px;line-height:1.55">
+<p class="h-webinar" style="margin:0 0 8px;font-size:22px;font-weight:bold;color:#C6F04D;line-height:1.3">Cara Memulai Karier IT di Era AI</p>
+<p style="margin:0 0 16px;color:#F6F8F1">Strategi Membangun Skill, Portfolio, dan Peluang Kerja Sebelum Lulus Kuliah.</p>
+<p style="margin:0 0 8px;font-weight:bold;color:#F6F8F1">Dalam webinar ini, kamu akan mempelajari:</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 16px">
+<tr><td valign="top" style="width:22px;padding:0 0 6px;color:#C6F04D;font-weight:bold">1.</td><td style="padding:0 0 6px;color:#F6F8F1">Peluang dan perkembangan karier IT di era AI.</td></tr>
+<tr><td valign="top" style="width:22px;padding:0 0 6px;color:#C6F04D;font-weight:bold">2.</td><td style="padding:0 0 6px;color:#F6F8F1">Skill yang dibutuhkan perusahaan teknologi.</td></tr>
+<tr><td valign="top" style="width:22px;padding:0 0 6px;color:#C6F04D;font-weight:bold">3.</td><td style="padding:0 0 6px;color:#F6F8F1">Cara membangun portfolio yang kompetitif.</td></tr>
+<tr><td valign="top" style="width:22px;padding:0;color:#C6F04D;font-weight:bold">4.</td><td style="padding:0;color:#F6F8F1">Strategi mempersiapkan karier IT sejak masih kuliah.</td></tr>
+</table>
+<p style="margin:0 0 8px;font-weight:bold;color:#C6F04D">INFORMASI WEBINAR</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr><td valign="top" style="width:16px;padding:0 0 4px;color:#C6F04D">•</td><td style="padding:0 0 4px;color:#F6F8F1">Tanggal: 19 Desember 2026</td></tr>
+<tr><td valign="top" style="width:16px;padding:0 0 4px;color:#C6F04D">•</td><td style="padding:0 0 4px;color:#F6F8F1">Waktu: {{waktu_webinar}}</td></tr>
+<tr><td valign="top" style="width:16px;padding:0 0 4px;color:#C6F04D">•</td><td style="padding:0 0 4px;color:#F6F8F1">Platform: Online</td></tr>
+<tr><td valign="top" style="width:16px;padding:0;color:#C6F04D">•</td><td style="padding:0;color:#F6F8F1">Harga tiket: {{harga_tiket}}</td></tr>
+</table>
+</td></tr></table>
+</td></tr>
+
+<tr><td class="px txt" align="center" style="padding:22px 24px 4px;font-size:16px;line-height:1.6">
+<p style="margin:0 0 4px">Tertarik untuk mengikuti webinar ini?</p>
+<p style="margin:0 0 14px">Daftarkan dirimu melalui link berikut:</p>
+<table role="presentation" class="btn" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%"><tr>
+<td align="center" bgcolor="#C6F04D" style="background-color:#C6F04D;border-radius:12px">
+<a href="{{link_pendaftaran_webinar}}" target="_blank" style="display:block;padding:16px 14px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;line-height:1.25;color:#0A2A20;text-decoration:none;border-radius:12px;background-color:#C6F04D">DAFTAR WEBINAR SEKARANG · {{harga_tiket}}</a>
+</td></tr></table>
+<p style="margin:10px 0 0;font-size:12px;line-height:1.5;word-break:break-all;overflow-wrap:anywhere"><a href="{{link_pendaftaran_webinar}}" style="color:#0F3D2E;word-break:break-all">{{link_pendaftaran_webinar}}</a></p>
+</td></tr>
+
+<tr><td class="px txt" style="padding:20px 24px 28px;font-size:16px;line-height:1.6">
+<p style="margin:0 0 14px">Sampai bertemu di webinar!</p>
+<p style="margin:0">Salam,<br><strong>Metro Institute</strong><br><span style="color:#6B7A72">Build Skills. Create Opportunities.</span></p>
+</td></tr>
+
+</table>
+</td></tr></table>
 </body>
 </html>
