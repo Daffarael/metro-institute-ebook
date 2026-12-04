@@ -186,12 +186,14 @@ function rateLimited(ip) {
 // ---------- Login admin (cookie bertanda tangan) ----------
 const SECRET = env("SESSION_SECRET") || crypto.randomBytes(32).toString("hex");
 const sign = (v) => v + "." + crypto.createHmac("sha256", SECRET).update(v).digest("base64url");
-function isAdmin(req) {
-  const c = (req.get("cookie") || "").split(/;\s*/).find((x) => x.startsWith("adm="));
+function hasSignedCookie(req, name) {
+  const prefix = name + "=";
+  const c = (req.get("cookie") || "").split(/;\s*/).find((x) => x.startsWith(prefix));
   if (!c) return false;
-  const val = decodeURIComponent(c.slice(4)), [exp] = val.split(".");
+  const val = decodeURIComponent(c.slice(prefix.length)), [exp] = val.split(".");
   return sign(exp) === val && Number(exp) > Date.now();
 }
+const isAdmin = (req) => hasSignedCookie(req, "adm");
 function requireAdmin(req, res, next) {
   if (isAdmin(req)) return next();
   if (req.path.startsWith("/api/") || req.path.endsWith(".xlsx")) return res.status(401).json({ ok: false, error: "Belum login" });
@@ -235,6 +237,8 @@ app.post("/api/lead", async (req, res) => {
   try { await insertLead(lead); }
   catch (e) { console.error("Gagal simpan lead", e.message); }
 
+  const tkExp = String(Date.now() + 30 * 60 * 1000);
+  res.setHeader("Set-Cookie", `tk=${encodeURIComponent(sign(tkExp))}; Path=/; HttpOnly; SameSite=Lax; Max-Age=1800${req.secure ? "; Secure" : ""}`);
   const p = new URLSearchParams({ v: varian });
   ["utm_source", "utm_campaign", "utm_content"].forEach((k) => lead[k] && p.set(k, lead[k]));
   const redirect = "/terima-kasih?" + p.toString();
@@ -340,7 +344,13 @@ app.get("/leads/outbox", (req, res) => {
 });
 
 // ----- Halaman publik -----
-app.get("/terima-kasih", (req, res) => res.sendFile(path.join(ROOT_DIR, "public", "terima-kasih.html")));
+app.get(["/terima-kasih", "/terima-kasih.html"], (req, res) => {
+  if (!hasSignedCookie(req, "tk")) {
+    const v = String(req.query.v || "").toUpperCase();
+    return res.redirect(302, v === "B" ? "/b" : v === "C" ? "/c" : "/");
+  }
+  return res.sendFile(path.join(ROOT_DIR, "public", "terima-kasih.html"));
+});
 app.use(express.static(path.join(ROOT_DIR, "public"), { extensions: ["html"], maxAge: "1h" }));
 app.get("/healthz", async (req, res) => {
   try {
