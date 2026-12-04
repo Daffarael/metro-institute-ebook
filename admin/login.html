@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Login Admin | Metro Institute</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F6F8F1;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#14231C;padding:16px}
+form{background:#fff;border-radius:18px;padding:28px;width:100%;max-width:380px;box-shadow:0 10px 40px rgba(15,61,46,.08);display:flex;flex-direction:column;gap:14px}
+h1{margin:0;font-size:22px}
+p{margin:0;color:#4A5B52;font-size:14px}
+input{font:inherit;padding:13px 14px;border:1px solid #B9C7BF;border-radius:10px}
+button{font:inherit;font-weight:800;background:#C6F04D;color:#0A2A20;border:0;border-radius:12px;padding:14px;min-height:48px;cursor:pointer}
+.err{display:none;background:#FBE9E5;color:#A33A26;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600}
+</style>
+</head>
+<body>
+<form method="post" action="/leads/login">
+<h1>Admin lead e-book</h1>
+<p>Metro Institute · ebook.metroinstitute.site</p>
+<div class="err" id="err">Password salah.</div>
+<input type="password" name="password" placeholder="Password admin" required autofocus autocomplete="current-password">
+<button type="submit">Masuk</button>
+</form>
+<script>if(new URLSearchParams(location.search).has("salah"))document.getElementById("err").style.display="block";</script>
+</body>
+</html>

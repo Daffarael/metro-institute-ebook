@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Lead e-book | Admin Metro Institute</title>
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#F6F8F1;color:#14231C;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1160px;margin:0 auto;padding:28px 16px 60px}
+h1{margin:0 0 4px;font-size:28px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:14px}
+.mut{color:#4A5B52;font-size:14px}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:#fff;border-radius:12px;padding:10px 14px;font-weight:700;font-size:13px}.stat b{font-size:22px;display:block}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.bar .sp{flex:1}
+button,.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button:focus-visible,select:focus-visible,.btn:focus-visible{outline:3px solid #7FB800;outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.pri{background:#C6F04D;color:#0A2A20}.ghost{background:#fff;color:#14231C;border:1px solid #E3E9E5}.danger{background:transparent;color:#B3361F;border:1px solid currentColor}
+select{font:inherit;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid #E3E9E5;background:#fff}
+.scroll{overflow-x:auto;background:#fff;border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #E3E9E5;white-space:nowrap}
+th{font-size:13px;color:#4A5B52}
+input[type=checkbox]{width:20px;height:20px;accent-color:#1F7A45}
+.ok{color:#1F7A45;font-weight:700}.bad{color:#B3361F;font-weight:700}
+.del{background:transparent;color:#B3361F;padding:6px 10px;min-height:36px;font-size:13px}
+.empty{padding:28px;text-align:center;color:#4A5B52}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0F3D2E;color:#F6F8F1;padding:12px 18px;border-radius:12px;font-weight:600;font-size:14px;display:none;z-index:20}
+.ov{position:fixed;inset:0;background:rgba(5,20,14,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:30}
+.dlg{background:#fff;border-radius:16px;padding:22px;max-width:420px;width:100%}.dlg h2{margin:0 0 8px;font-size:20px}.dlg p{margin:0 0 18px;color:#4A5B52}
+.dlg .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}.dlg .go{background:#B3361F;color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+  <div><h1>Lead e-book</h1><div class="mut" id="note">Memuat data…</div></div>
+  <div class="stats">
+    <div class="stat"><b id="n-all">0</b>lead</div><div class="stat"><b id="n-A">0</b>A · Playbook</div>
+    <div class="stat"><b id="n-B">0</b>B · Replace You</div><div class="stat"><b id="n-C">0</b>C · Lulus Kuliah</div>
+  </div>
+</div>
+<div class="bar">
+  <select id="filter" aria-label="Filter varian"><option value="">Semua varian</option><option value="A">A · The AI Career Playbook</option><option value="B">B · Will AI Replace You?</option><option value="C">C · Lulus Kuliah, Siap Kerja di Era AI?</option></select>
+  <button class="ghost" id="reload" type="button">Muat ulang</button>
+  <span class="sp"></span>
+  <a class="btn pri" id="export" href="/leads/export.xlsx">Export ke Excel</a>
+  <button class="danger" id="del-sel" type="button" disabled>Hapus terpilih</button>
+  <button class="danger" id="del-all" type="button" disabled>Hapus semua</button>
+  <form method="post" action="/leads/logout" style="margin:0"><button class="ghost" type="submit">Keluar</button></form>
+</div>
+<div class="scroll"><table>
+<thead><tr><th><input type="checkbox" id="check-all" aria-label="Pilih semua"></th><th>Waktu (WIB)</th><th>Nama</th><th>WhatsApp</th><th>Email</th><th>Status</th><th>Varian</th><th>UTM</th><th>Status email</th><th></th></tr></thead>
+<tbody id="rows"><tr><td colspan="10" class="empty">Memuat…</td></tr></tbody>
+</table></div>
+<p class="mut">Data yang dihapus tidak bisa dikembalikan. Export ke Excel dulu kalau perlu arsip.</p>
+</div>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><div class="dlg"><h2 id="dlg-t">Hapus data?</h2><p id="dlg-m"></p><div class="row"><button class="ghost" id="dlg-no" type="button">Batal</button><button class="go" id="dlg-yes" type="button">Ya, hapus</button></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let all=[],sel=new Set(),busy=false,pending=null;
+const toast=t=>{const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",3200);};
+const shown=()=>{const f=$("filter").value;return f?all.filter(l=>l.varian===f):all;};
+function draw(){
+  $("n-all").textContent=all.length;["A","B","C"].forEach(v=>$("n-"+v).textContent=all.filter(l=>l.varian===v).length);
+  const list=shown();for(const id of [...sel]) if(!all.some(l=>l.id===id)) sel.delete(id);
+  $("rows").innerHTML=list.length?list.map(l=>'<tr><td><input type="checkbox" data-id="'+l.id+'"'+(sel.has(l.id)?" checked":"")+'></td><td>'+esc(l.created_at)+'</td><td>'+esc(l.nama)+'</td><td>'+esc(l.whatsapp)+'</td><td>'+esc(l.email)+'</td><td>'+esc(l.status)+'</td><td>'+esc(l.varian)+'</td><td>'+esc([l.utm_source,l.utm_campaign,l.utm_content].filter(Boolean).join(" / "))+'</td><td class="'+(l.email_terkirim==="ya"?"ok":"bad")+'">'+esc(l.email_terkirim)+'</td><td><button class="del" type="button" data-del="'+l.id+'">Hapus</button></td></tr>').join(""):'<tr><td colspan="10" class="empty">'+(all.length?"Tidak ada lead untuk varian ini.":"Belum ada lead.")+'</td></tr>';
+  $("check-all").checked=list.length>0&&list.every(l=>sel.has(l.id));
+  $("del-sel").disabled=busy||!sel.size;$("del-sel").textContent=sel.size?"Hapus terpilih ("+sel.size+")":"Hapus terpilih";
+  $("del-all").disabled=busy||!list.length;$("del-all").textContent=$("filter").value?"Hapus semua varian "+$("filter").value:"Hapus semua";
+  $("export").href="/leads/export.xlsx"+($("filter").value?"?varian="+$("filter").value:"");
+}
+async function load(){
+  try{const r=await fetch("/leads/api/leads",{headers:{Accept:"application/json"}});if(r.status===401){location.href="/leads/login";return;}
+    const j=await r.json();all=j.leads||[];$("note").textContent="Diperbarui "+new Date().toLocaleTimeString("id-ID");draw();}
+  catch(e){$("note").textContent="Gagal memuat data. Coba Muat ulang.";}
+}
+async function del(body){
+  busy=true;draw();
+  try{const r=await fetch("/leads/api/leads/delete",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await r.json();
+    if(!r.ok||!j.ok)throw 0;toast(j.deleted+" data terhapus.");sel.clear();}catch(e){toast("Gagal menghapus. Coba lagi.");}
+  busy=false;await load();
+}
+const ask=(m,b)=>{pending=b;$("dlg-m").textContent=m;$("ov").style.display="flex";$("dlg-no").focus();};
+const close=()=>{$("ov").style.display="none";pending=null;};
+$("dlg-no").onclick=close;$("ov").onclick=e=>{if(e.target.id==="ov")close();};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&pending)close();});
+$("dlg-yes").onclick=()=>{const b=pending;close();if(b)del(b);};
+$("rows").addEventListener("change",e=>{const id=Number(e.target.dataset.id);if(!id)return;e.target.checked?sel.add(id):sel.delete(id);draw();});
+$("rows").addEventListener("click",e=>{const id=Number(e.target.dataset.del);if(!id)return;const l=all.find(x=>x.id===id);ask("Data "+(l?l.nama+" ("+l.email+")":"ini")+" akan dihapus permanen.",{ids:[id]});});
+$("check-all").onchange=e=>{shown().forEach(l=>e.target.checked?sel.add(l.id):sel.delete(l.id));draw();};
+$("filter").onchange=()=>{sel.clear();draw();};
+$("reload").onclick=load;
+$("del-sel").onclick=()=>ask(sel.size+" data yang dicentang akan dihapus permanen.",{ids:[...sel]});
+$("del-all").onclick=()=>{const f=$("filter").value;ask(shown().length+" data"+(f?" varian "+f:"")+" akan dihapus permanen. Export ke Excel dulu kalau perlu arsip.",{all:true,varian:f||undefined});};
+load();setInterval(load,60000);
+}
+</script>
+</body>
+</html>
