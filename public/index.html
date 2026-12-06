@@ -41,7 +41,7 @@ img{max-width:100%}
 <h1 style="margin: 0; font-size: 50px; line-height: 1.12; font-weight: 800">AI udah bisa coding. <span style="color: #C6F04D">Kamu udah punya strateginya belum?</span></h1>
 <p style="margin: 0; font-size: 19px; line-height: 1.6; color: #D9E6DE; max-width: 720px">The AI Career Playbook: strategi membangun skill, portofolio, dan karier IT di era AI. Ditulis jujur, pakai data, tanpa janji gaji puluhan juta dalam tiga bulan.</p>
 <a href="#ambil" style="background: #C6F04D; color: #0A2A20; text-decoration: none; font-weight: 800; font-size: 18px; padding: 18px 32px; border-radius: 12px">Aku Mau E-book-nya, Gratis</a>
-<span style="font-size: 14px; color: #B7C9BF">25 halaman · 10 bab · data dari 13 sumber · dikirim ke WhatsApp</span>
+<span style="font-size: 14px; color: #B7C9BF">25 halaman · 10 bab · data dari 13 sumber · dikirim ke email</span>
 </div>
 </div>
 
@@ -167,7 +167,7 @@ img{max-width:100%}
 <span style="font-size: 15px; color: #B7C9BF">Materi yang sama kami bawakan di webinar berbayar seharga <s>Rp49.000</s></span>
 <span style="font-size: 18px; font-weight: 700">E-book The AI Career Playbook</span>
 <span style="font-size: 64px; line-height: 1; font-weight: 800; color: #C6F04D">GRATIS</span>
-<span style="font-size: 15px; color: #D9E6DE; line-height: 1.6">Sampai 31 Desember 2026. Isi formulir 1 menit, file langsung dikirim ke WhatsApp dan email kamu.</span>
+<span style="font-size: 15px; color: #D9E6DE; line-height: 1.6">Sampai 31 Desember 2026. Isi formulir 1 menit, file langsung dikirim ke email kamu.</span>
 <span style="font-size: 14px; color: #B7C9BF">Biayanya: 1 menit waktumu. Lebih murah dari segelas kopi, karena memang nol rupiah.</span>
 </div>
 <form id="form-ebook" method="post" action="/api/lead" style="flex: 1 1 360px; min-width: 0; background: #F6F8F1; color: #14231C; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
@@ -271,7 +271,7 @@ var DEADLINE = new Date("2026-12-31T23:59:00+07:00").getTime();
     var btn=form.querySelector('button[type="submit"]');
     btn.disabled=true; btn.textContent="Mengirim...";
     function done(){
-      form.innerHTML='<div style="padding:24px 8px;text-align:center"><div style="font-size:22px;font-weight:800;margin-bottom:8px">Terima kasih!</div><div style="font-size:15px;line-height:1.6;color:#4A5B52">E-book akan dikirim ke WhatsApp dan email kamu. Cek juga folder spam.</div></div>';
+      form.innerHTML='<div style="padding:24px 8px;text-align:center"><div style="font-size:22px;font-weight:800;margin-bottom:8px">Terima kasih!</div><div style="font-size:15px;line-height:1.6;color:#4A5B52">E-book akan dikirim ke email kamu. Cek juga folder spam.</div></div>';
       if(window.fbq) fbq("track","Lead",{content_name:data.get("judul_ebook"),varian:data.get("varian_judul")});
     }
     if(FORM_ENDPOINT){
